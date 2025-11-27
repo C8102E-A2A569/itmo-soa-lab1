@@ -1,0 +1,762 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Music Band Management API",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:9091",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/api/bands/{id}": {
+      "get": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Получить группу по ID",
+        "description": "Возвращает музыкальную группу по ID",
+        "operationId": "getMusicBandById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Группа найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный формат ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Обновить группу",
+        "description": "Обновляет данные существующей музыкальной группы по ID",
+        "operationId": "updateMusicBand",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MusicBandDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Группа успешно обновлена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Нарушение ограничений целостности данных",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Удалить группу",
+        "description": "Удаляет музыкальную группу из коллекции по её ID",
+        "operationId": "deleteMusicBand",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Группа успешно удалена"
+          },
+          "400": {
+            "description": "Некорректный формат ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/grammy/band/{band-id}/reward/{genre}": {
+      "post": {
+        "tags": [
+          "Grammy Awards"
+        ],
+        "summary": "Наградить группу Grammy",
+        "description": "Награждает музыкальную группу как лучшую в указанном жанре",
+        "operationId": "rewardBand",
+        "parameters": [
+          {
+            "name": "band-id",
+            "in": "path",
+            "description": "ID музыкальной группы",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "genre",
+            "in": "path",
+            "description": "Жанр музыки для награждения (может быть любым)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Группа успешно награждена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Жанр группы не соответствует указанному жанру награды",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bands": {
+      "get": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Получить список групп",
+        "description": "Возвращает массив музыкальных групп с поддержкой сортировки, фильтрации и постраничного вывода. Параметры фильтрации могут быть переданы для любого поля модели",
+        "operationId": "getAllMusicBands",
+        "parameters": [
+          {
+            "name": "sortBy",
+            "in": "query",
+            "description": "Поле для сортировки (например: name, albumsCount, creationDate)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filterBy",
+            "in": "query",
+            "description": "Фильтр по любому полю (формат: field=value)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Номер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Размер страницы",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список групп успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные параметры запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Создать новую музыкальную группу",
+        "description": "Добавляет новую музыкальную группу в коллекцию",
+        "operationId": "createMusicBand",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MusicBandDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Группа успешно создана",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Нарушение ограничений целостности данных",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bands/search/name-contains": {
+      "get": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Поиск групп по подстроке в названии",
+        "description": "Возвращает массив музыкальных групп, значение поля name которых содержит заданную подстроку",
+        "operationId": "getMusicBandsByNameSubstring",
+        "parameters": [
+          {
+            "name": "substring",
+            "in": "query",
+            "description": "Подстрока для поиска в названии группы",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Поиск выполнен успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Параметр substring не указан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bands/max-creation-date": {
+      "get": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Получить группу с максимальной датой создания",
+        "description": "Возвращает один объект музыкальной группы, у которого значение поля creationDate является максимальным",
+        "operationId": "getMusicBandWithMaxCreationDate",
+        "responses": {
+          "200": {
+            "description": "Группа найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicBand"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Коллекция пуста",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bands/albums/average": {
+      "get": {
+        "tags": [
+          "Music Band"
+        ],
+        "summary": "Рассчитать среднее количество альбомов",
+        "description": "Возвращает среднее значение поля albumsCount для всех музыкальных групп в коллекции",
+        "operationId": "getAverageAlbumsCount",
+        "responses": {
+          "200": {
+            "description": "Среднее значение успешно рассчитано",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlbumsAverageResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/grammy/band/{band-id}/participants/remove": {
+      "delete": {
+        "tags": [
+          "Grammy Awards"
+        ],
+        "summary": "Удалить участника из группы",
+        "description": "Удаляет одного участника из музыкальной группы. Если участников больше нет, операция невозможна",
+        "operationId": "removeParticipant",
+        "parameters": [
+          {
+            "name": "band-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Участник успешно удалён"
+          },
+          "404": {
+            "description": "Группа не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Невозможно удалить участника (например, если их количество уже минимально)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Coordinates": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "y": {
+            "type": "number",
+            "format": "double",
+            "maximum": 566
+          }
+        },
+        "required": [
+          "x"
+        ]
+      },
+      "MusicBandDTO": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/Coordinates"
+          },
+          "numberOfParticipants": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "albumsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "PROGRESSIVE_ROCK",
+              "HIP_HOP",
+              "PSYCHEDELIC_CLOUD_RAP"
+            ]
+          },
+          "studio": {
+            "$ref": "#/components/schemas/Studio"
+          }
+        },
+        "required": [
+          "coordinates",
+          "genre",
+          "name",
+          "studio"
+        ]
+      },
+      "Studio": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "address": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "MusicBand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/Coordinates"
+          },
+          "creationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "numberOfParticipants": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "albumsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "PROGRESSIVE_ROCK",
+              "HIP_HOP",
+              "PSYCHEDELIC_CLOUD_RAP"
+            ]
+          },
+          "studio": {
+            "$ref": "#/components/schemas/Studio"
+          }
+        },
+        "required": [
+          "coordinates",
+          "creationDate",
+          "genre",
+          "id",
+          "name",
+          "studio"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RewardResponse": {
+        "type": "object",
+        "properties": {
+          "bandId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "AlbumsAverageResponse": {
+        "type": "object",
+        "properties": {
+          "average": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      }
+    }
+  }
+}
